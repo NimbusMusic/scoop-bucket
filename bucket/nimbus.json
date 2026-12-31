@@ -1,0 +1,37 @@
+{
+    "version": "1.0.4",
+    "description": "Native GPU-accelerated SoundCloud desktop client for Windows",
+    "homepage": "https://github.com/NimbusMusic/nimbus",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/NimbusMusic/nimbus/releases/download/v1.0.4/Nimbus-Portable.zip",
+            "hash": "bcb3198c1568f7624932b8d021d6187101bdc2f5e47e964fcbed6b4388e3a94c"
+        }
+    },
+    "pre_install": "if (-not (Test-Path \"$persist_dir\\data\")) { New-Item -ItemType Directory -Force \"$persist_dir\\data\" | Out-Null }",
+    "bin": "nimbus.exe",
+    "shortcuts": [
+        [
+            "nimbus.exe",
+            "Nimbus"
+        ]
+    ],
+    "persist": [
+        "data",
+        "portable.flag"
+    ],
+    "checkver": {
+        "github": "https://github.com/NimbusMusic/nimbus"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/NimbusMusic/nimbus/releases/download/v$version/Nimbus-Portable.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}
